@@ -52,15 +52,9 @@ def train(name, args):
     print(f"===== {name} done in {time.time() - t0:.0f}s", flush=True)
 
 
-# speed probe for the 6x192 model: 200 steps, then pick a step count that fits the budget
-subprocess.run([sys.executable, "-m", "ouroboros.train_tm", "--out", "runs/probe_d192", *COMMON, *D192, *CIRCUIT,
-                "--steps", "200", "--eval_every", "200", "--eval_n", "2"], check=True)
-rate = 200 / json.load(open("runs/probe_d192/log.json"))[-1]["t"]
-steps = int(min(20000, rate * BUDGET_MIN * 60 * 0.9) // 1000 * 1000)
-print(f"probe: {rate:.2f} steps/s -> {steps} steps per 6x192 run", flush=True)
-shutil.rmtree("runs/probe_d192")
-
-train("ts_d192_c2", COMMON + D192 + CIRCUIT + ["--steps", str(steps)])
-train("ts_d192_plain", COMMON + D192 + PLAIN + ["--steps", str(steps)])
-train("ts_d128_c2_20k", COMMON + D128 + CIRCUIT + ["--steps", "20000"])
-train("ts_d128_plain_20k", COMMON + D128 + PLAIN + ["--steps", "20000"])
+# v7: the 6x192 circuit run at lr 3e-3 (v6) was unstable (val loss spiked to 4.6 at step 5000, ended at 2.14
+# against 0.66 for the plain model).  Re-run it at two lower learning rates; same steps as v6 (20k, 3.3 steps/s).
+for lr in ("1e-3", "2e-3"):
+    args = COMMON + D192 + CIRCUIT + ["--steps", "20000"]
+    args[args.index("--lr") + 1] = lr
+    train(f"ts_d192_c2_lr{lr}", args)

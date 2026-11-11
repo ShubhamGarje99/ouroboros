@@ -34,3 +34,12 @@ difference of means (circuit minus plain LM): 0.048
 |---|---|---|---|---|---|---|
 | circuit, two scales | 1,125,248 | 4 × 128 | 0.978 / 0.152 | 1,125,248 / 1,125,248 | yes (3 generations) | 0.97 |
 | plain LM | 1,116,928 | 4 × 128 | 0.152 | – (no self-print training) | – | 0.89 |
+
+## TinyStories, 20,000 steps: 4 layers x 128 and 6 layers x 192
+
+| model | weights | layers × d | scales | self-print exact | child bit-identical | LM val loss |
+|---|---|---|---|---|---|---|
+| 4x128 circuit, lr 3e-3 | 1,125,248 | 4 × 128 | 0.978 / 0.152 | 1,125,248 / 1,125,248 | yes (3 generations) | 0.95 |
+| 4x128 plain LM, lr 3e-3 | 1,116,928 | 4 × 128 | 0.152 | – (no self-print training) | – | 0.85 |
+| 6x192 circuit, lr 3e-3 | 3,666,240 | 6 × 192 | 0.978 / 0.152 | 3,666,240 / 3,666,240 | yes (3 generations) | 2.14 |
+| 6x192 plain LM, lr 3e-3 | 3,653,760 | 6 × 192 | 0.152 | – (no self-print training) | – | 0.66 |
