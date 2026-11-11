@@ -30,26 +30,37 @@ os.chdir(W)
 import torch  # noqa: E402
 print("torch", torch.__version__, "cuda", torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else "")
 
-ARCH = ["--d", "128", "--n_layer", "4", "--n_head", "8", "--block", "256", "--seq", "256",
-        "--batch", "64", "--qbatch", "1024", "--warmup", "300", "--eval_every", "500", "--eval_n", "16", "--threads", "2"]
-CIRCUIT = ["--init_circuit", "--protect", "0.0", "--n_scale", "2", "--scale", "1.0"]
-# Two scale groups: the circuit rows stay at 1.0, the free rows train at a small scale (what the
-# language model wants).  Sweep the free scale and the learning rate; one plain baseline for the ceiling.
-TS = ["--data", "data.noindex/tinystories.txt"]
-# v5: two more seeds of the headline setting and of the plain baseline, then TinyStories (51.6 MB ASCII).
-RUNS = [
-    ("c2_fs015_lr3e-3_seed1", CIRCUIT + ["--free_scale", "0.15", "--lr", "3e-3", "--steps", "10000", "--seed", "1"]),
-    ("plain_s015_lr3e-3_seed1", ["--strict_causal", "--scale", "0.15", "--lam", "0.0", "--lr", "3e-3", "--steps", "10000", "--seed", "1"]),
-    ("ts_c2_fs015_lr3e-3", TS + CIRCUIT + ["--free_scale", "0.15", "--lr", "3e-3", "--steps", "10000"]),
-    ("ts_plain_s015_lr3e-3", TS + ["--strict_causal", "--scale", "0.15", "--lam", "0.0", "--lr", "3e-3", "--steps", "10000"]),
-    ("c2_fs015_lr3e-3_seed2", CIRCUIT + ["--free_scale", "0.15", "--lr", "3e-3", "--steps", "10000", "--seed", "2"]),
-    ("plain_s015_lr3e-3_seed2", ["--strict_causal", "--scale", "0.15", "--lam", "0.0", "--lr", "3e-3", "--steps", "10000", "--seed", "2"]),
-]
-for name, extra in RUNS:
+import json  # noqa: E402
+
+COMMON = ["--block", "256", "--seq", "256", "--batch", "64", "--qbatch", "1024", "--warmup", "300",
+          "--eval_every", "500", "--eval_n", "16", "--threads", "2", "--lr", "3e-3", "--data", "data.noindex/tinystories.txt"]
+D128 = ["--d", "128", "--n_layer", "4", "--n_head", "8"]
+D192 = ["--d", "192", "--n_layer", "6", "--n_head", "8"]
+CIRCUIT = ["--init_circuit", "--protect", "0.0", "--n_scale", "2", "--scale", "1.0", "--free_scale", "0.15"]
+PLAIN = ["--strict_causal", "--scale", "0.15", "--lam", "0.0"]
+BUDGET_MIN = 190  # wall-clock budget per 6x192 training run (the kernel limit is 12 h)
+
+
+def train(name, args):
     t0 = time.time()
     print(f"\n===== {name} =====", flush=True)
-    subprocess.run([sys.executable, "-m", "ouroboros.train_tm", "--out", f"runs/{name}", *ARCH, *extra], check=True)
-    data = extra[extra.index("--data") + 1] if "--data" in extra else "data.noindex/shakespeare.txt"
-    subprocess.run([sys.executable, "-m", "ouroboros.verify_tm", f"runs/{name}/ckpt.pt", "--generations", "3", "--data", data,
-                    "--device", "cuda", "--eval_n", "16", "--threads", "2"], check=False)
+    subprocess.run([sys.executable, "-m", "ouroboros.train_tm", "--out", f"runs/{name}", *args], check=True)
+    if "--init_circuit" in args:
+        subprocess.run([sys.executable, "-m", "ouroboros.verify_tm", f"runs/{name}/ckpt.pt", "--generations", "3",
+                        "--data", "data.noindex/tinystories.txt", "--device", "cuda", "--eval_n", "16", "--threads", "2"],
+                       check=False)
     print(f"===== {name} done in {time.time() - t0:.0f}s", flush=True)
+
+
+# speed probe for the 6x192 model: 200 steps, then pick a step count that fits the budget
+subprocess.run([sys.executable, "-m", "ouroboros.train_tm", "--out", "runs/probe_d192", *COMMON, *D192, *CIRCUIT,
+                "--steps", "200", "--eval_every", "200", "--eval_n", "2"], check=True)
+rate = 200 / json.load(open("runs/probe_d192/log.json"))[-1]["t"]
+steps = int(min(20000, rate * BUDGET_MIN * 60 * 0.9) // 1000 * 1000)
+print(f"probe: {rate:.2f} steps/s -> {steps} steps per 6x192 run", flush=True)
+shutil.rmtree("runs/probe_d192")
+
+train("ts_d192_c2", COMMON + D192 + CIRCUIT + ["--steps", str(steps)])
+train("ts_d192_plain", COMMON + D192 + PLAIN + ["--steps", str(steps)])
+train("ts_d128_c2_20k", COMMON + D128 + CIRCUIT + ["--steps", "20000"])
+train("ts_d128_plain_20k", COMMON + D128 + PLAIN + ["--steps", "20000"])

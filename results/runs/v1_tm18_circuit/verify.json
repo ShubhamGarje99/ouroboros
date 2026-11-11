@@ -1,0 +1,36 @@
+{
+ "params": 152000,
+ "rows": 2375,
+ "generations": [
+  {
+   "generation": 1,
+   "exact_weights": 1.0,
+   "rows_exact": 1.0,
+   "scale_ok": true,
+   "bit_identical": true,
+   "child_lm_val": 2.947980761528015,
+   "bad_tokens": 115237,
+   "seconds": 3.550793170928955
+  },
+  {
+   "generation": 2,
+   "exact_weights": 1.0,
+   "rows_exact": 1.0,
+   "scale_ok": true,
+   "bit_identical": true,
+   "child_lm_val": 2.947980761528015,
+   "bad_tokens": 115237,
+   "seconds": 4.1628806591033936
+  },
+  {
+   "generation": 3,
+   "exact_weights": 1.0,
+   "rows_exact": 1.0,
+   "scale_ok": true,
+   "bit_identical": true,
+   "child_lm_val": 2.947980761528015,
+   "bad_tokens": 115237,
+   "seconds": 2.8042709827423096
+  }
+ ]
+}

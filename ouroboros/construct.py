@@ -32,6 +32,7 @@ def main():
     p.add_argument("--free_scale", type=float, default=0.15)
     p.add_argument("--threads", type=int, default=4)
     p.add_argument("--device", default="cpu")
+    p.add_argument("--batch", type=int, default=4096, help="prompts per forward pass (lower = less memory)")
     args = p.parse_args()
     torch.set_num_threads(args.threads)
     _, _, chars = load_text(args.data)
@@ -44,7 +45,7 @@ def main():
         model.to(args.device).eval()
         t0 = time.time()
         margins = {}
-        printed, s_idx, bad = self_print(model, margins=margins)
+        printed, s_idx, bad = self_print(model, batch=args.batch, margins=margins)
         true = model.codes().cpu()
         n_exact = int((printed == true).sum())
         rec = {"scales": [float(v) for v in model.scale_values()], "n_exact": n_exact, "n_weights": printed.numel(),

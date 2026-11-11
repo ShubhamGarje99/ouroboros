@@ -1,0 +1,26 @@
+{
+ "params": 152000,
+ "rows": 2375,
+ "generations": [
+  {
+   "generation": 1,
+   "exact_weights": 0.7983750104904175,
+   "rows_exact": 0.0,
+   "scale_ok": true,
+   "bit_identical": false,
+   "child_lm_val": 4.261882841587067,
+   "bad_tokens": 151921,
+   "seconds": 2.41864013671875
+  },
+  {
+   "generation": 2,
+   "exact_weights": 0.42924341559410095,
+   "rows_exact": 0.0,
+   "scale_ok": false,
+   "bit_identical": false,
+   "child_lm_val": 4.174388408660889,
+   "bad_tokens": 152000,
+   "seconds": 2.4193642139434814
+  }
+ ]
+}

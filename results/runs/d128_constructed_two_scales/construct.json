@@ -1,0 +1,26 @@
+{
+ "d": 128,
+ "n_layer": 4,
+ "n_head": 8,
+ "block": 256,
+ "scales": [
+  {
+   "scales": [
+    0.97823566198349,
+    0.1523766964673996
+   ],
+   "n_exact": 1123328,
+   "n_weights": 1123328,
+   "rows_exact": 1.0,
+   "scale_ok": true,
+   "min_rel_margin_value": 0.13401299715042114,
+   "rel_margin_scale": 1.0,
+   "bad_tokens": 485882,
+   "seconds": 22.435227870941162
+  }
+ ],
+ "rows": 8776,
+ "params": 1123328,
+ "circuit_units": 391,
+ "free_units_layer0": 121
+}

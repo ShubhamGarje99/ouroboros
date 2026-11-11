@@ -4,3 +4,4 @@ runs.noindex/
 __pycache__/
 *.pt
 kaggle/*.noindex/
+models/*.verify.json

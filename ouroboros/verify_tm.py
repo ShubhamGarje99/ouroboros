@@ -15,6 +15,10 @@ from .train_tm import eval_lm
 
 
 def load(path, device="cpu"):
+    if str(path).endswith(".npz"):  # an exported model: codes + scales + config (see ouroboros.export)
+        from .export import load_npz
+        model, ck = load_npz(path)
+        return model.to(device), ck
     ck = torch.load(path, map_location="cpu")
     cfg = TConfig(**ck["cfg"])
     model = TableGPT(cfg)
@@ -90,6 +94,7 @@ def main():
     p.add_argument("--threads", type=int, default=4)
     p.add_argument("--device", default="cpu")
     p.add_argument("--eval_n", type=int, default=32, help="validation batches for the LM loss")
+    p.add_argument("--batch", type=int, default=4096, help="prompts per forward pass (lower = less memory)")
     args = p.parse_args()
     torch.set_num_threads(args.threads)
     model, ck = load(args.ckpt, args.device)
@@ -105,7 +110,7 @@ def main():
     for g in range(1, args.generations + 1):
         t0 = time.time()
         margins = {}
-        printed, s_idx, bad = self_print(parent, margins=margins)
+        printed, s_idx, bad = self_print(parent, batch=args.batch, margins=margins)
         true = parent.codes().cpu()
         n_exact = int((printed == true).sum())
         exact = n_exact / printed.numel()
@@ -126,7 +131,9 @@ def main():
               f"bit-identical={same} child lm_val {child_loss:.4f} bad_tokens {bad} "
               f"min rel margin {margins['value']:.3f} (scale {margins['scale']:.3f}) ({time.time() - t0:.0f}s)", flush=True)
         parent = child
-    json.dump(results, open(os.path.join(os.path.dirname(args.ckpt), "verify.json"), "w"), indent=1)
+    out = os.path.splitext(args.ckpt)[0] + ".verify.json" if args.ckpt.endswith(".npz") else \
+        os.path.join(os.path.dirname(args.ckpt), "verify.json")
+    json.dump(results, open(out, "w"), indent=1)
 
 
 if __name__ == "__main__":

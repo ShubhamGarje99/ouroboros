@@ -1,0 +1,336 @@
+{
+ "params": 128320,
+ "cfg": {
+  "vocab_size": 181,
+  "block_size": 288,
+  "d": 64,
+  "n_layer": 2,
+  "n_head": 4,
+  "k": 1,
+  "tie_head": true,
+  "sparsity": 0.8
+ },
+ "generations": [
+  {
+   "generation": 1,
+   "exact_weights": 0.7911938907499623,
+   "bit_identical": false,
+   "child_lm_val": 5.198497295379639,
+   "per_matrix": {
+    "tok": {
+     "exact": 0.7099447250366211,
+     "scale_ok": true,
+     "n": 11584,
+     "bad_tokens": 0,
+     "rows_exact": 0.0
+    },
+    "pos": {
+     "exact": 0.7999674677848816,
+     "scale_ok": false,
+     "n": 18432,
+     "bad_tokens": 0,
+     "rows_exact": 0.375
+    },
+    "L0.q": {
+     "exact": 0.77685546875,
+     "scale_ok": false,
+     "n": 4096,
+     "bad_tokens": 0,
+     "rows_exact": 0.203125
+    },
+    "L0.k": {
+     "exact": 0.801513671875,
+     "scale_ok": false,
+     "n": 4096,
+     "bad_tokens": 0,
+     "rows_exact": 0.125
+    },
+    "L0.v": {
+     "exact": 0.800048828125,
+     "scale_ok": false,
+     "n": 4096,
+     "bad_tokens": 0,
+     "rows_exact": 0.125
+    },
+    "L0.o": {
+     "exact": 0.799072265625,
+     "scale_ok": false,
+     "n": 4096,
+     "bad_tokens": 0,
+     "rows_exact": 0.125
+    },
+    "L0.w1": {
+     "exact": 0.80108642578125,
+     "scale_ok": true,
+     "n": 16384,
+     "bad_tokens": 0,
+     "rows_exact": 0.0234375
+    },
+    "L0.w2": {
+     "exact": 0.79937744140625,
+     "scale_ok": true,
+     "n": 16384,
+     "bad_tokens": 64,
+     "rows_exact": 0.0
+    },
+    "L1.q": {
+     "exact": 0.80126953125,
+     "scale_ok": true,
+     "n": 4096,
+     "bad_tokens": 0,
+     "rows_exact": 0.09375
+    },
+    "L1.k": {
+     "exact": 0.80224609375,
+     "scale_ok": false,
+     "n": 4096,
+     "bad_tokens": 0,
+     "rows_exact": 0.1875
+    },
+    "L1.v": {
+     "exact": 0.80078125,
+     "scale_ok": false,
+     "n": 4096,
+     "bad_tokens": 0,
+     "rows_exact": 0.171875
+    },
+    "L1.o": {
+     "exact": 0.8046875,
+     "scale_ok": false,
+     "n": 4096,
+     "bad_tokens": 0,
+     "rows_exact": 0.0625
+    },
+    "L1.w1": {
+     "exact": 0.80145263671875,
+     "scale_ok": false,
+     "n": 16384,
+     "bad_tokens": 0,
+     "rows_exact": 0.15234375
+    },
+    "L1.w2": {
+     "exact": 0.79620361328125,
+     "scale_ok": true,
+     "n": 16384,
+     "bad_tokens": 64,
+     "rows_exact": 0.0
+    }
+   },
+   "seconds": 38.34489607810974
+  },
+  {
+   "generation": 2,
+   "exact_weights": 0.0,
+   "bit_identical": false,
+   "child_lm_val": 5.198497295379639,
+   "per_matrix": {
+    "tok": {
+     "exact": 0.0,
+     "scale_ok": false,
+     "n": 11584,
+     "bad_tokens": 11584,
+     "rows_exact": 0.0
+    },
+    "pos": {
+     "exact": 0.0,
+     "scale_ok": false,
+     "n": 18432,
+     "bad_tokens": 18432,
+     "rows_exact": 0.0
+    },
+    "L0.q": {
+     "exact": 0.0,
+     "scale_ok": false,
+     "n": 4096,
+     "bad_tokens": 4096,
+     "rows_exact": 0.0
+    },
+    "L0.k": {
+     "exact": 0.0,
+     "scale_ok": false,
+     "n": 4096,
+     "bad_tokens": 4096,
+     "rows_exact": 0.0
+    },
+    "L0.v": {
+     "exact": 0.0,
+     "scale_ok": false,
+     "n": 4096,
+     "bad_tokens": 4096,
+     "rows_exact": 0.0
+    },
+    "L0.o": {
+     "exact": 0.0,
+     "scale_ok": false,
+     "n": 4096,
+     "bad_tokens": 4096,
+     "rows_exact": 0.0
+    },
+    "L0.w1": {
+     "exact": 0.0,
+     "scale_ok": false,
+     "n": 16384,
+     "bad_tokens": 16384,
+     "rows_exact": 0.0
+    },
+    "L0.w2": {
+     "exact": 0.0,
+     "scale_ok": false,
+     "n": 16384,
+     "bad_tokens": 16384,
+     "rows_exact": 0.0
+    },
+    "L1.q": {
+     "exact": 0.0,
+     "scale_ok": false,
+     "n": 4096,
+     "bad_tokens": 4096,
+     "rows_exact": 0.0
+    },
+    "L1.k": {
+     "exact": 0.0,
+     "scale_ok": false,
+     "n": 4096,
+     "bad_tokens": 4096,
+     "rows_exact": 0.0
+    },
+    "L1.v": {
+     "exact": 0.0,
+     "scale_ok": false,
+     "n": 4096,
+     "bad_tokens": 4096,
+     "rows_exact": 0.0
+    },
+    "L1.o": {
+     "exact": 0.0,
+     "scale_ok": false,
+     "n": 4096,
+     "bad_tokens": 4096,
+     "rows_exact": 0.0
+    },
+    "L1.w1": {
+     "exact": 0.0,
+     "scale_ok": false,
+     "n": 16384,
+     "bad_tokens": 16384,
+     "rows_exact": 0.0
+    },
+    "L1.w2": {
+     "exact": 0.0,
+     "scale_ok": false,
+     "n": 16384,
+     "bad_tokens": 16384,
+     "rows_exact": 0.0
+    }
+   },
+   "seconds": 40.09065794944763
+  },
+  {
+   "generation": 3,
+   "exact_weights": 1.0,
+   "bit_identical": true,
+   "child_lm_val": 5.198497295379639,
+   "per_matrix": {
+    "tok": {
+     "exact": 1.0,
+     "scale_ok": true,
+     "n": 11584,
+     "bad_tokens": 11584,
+     "rows_exact": 1.0
+    },
+    "pos": {
+     "exact": 1.0,
+     "scale_ok": true,
+     "n": 18432,
+     "bad_tokens": 18432,
+     "rows_exact": 1.0
+    },
+    "L0.q": {
+     "exact": 1.0,
+     "scale_ok": true,
+     "n": 4096,
+     "bad_tokens": 4096,
+     "rows_exact": 1.0
+    },
+    "L0.k": {
+     "exact": 1.0,
+     "scale_ok": true,
+     "n": 4096,
+     "bad_tokens": 4096,
+     "rows_exact": 1.0
+    },
+    "L0.v": {
+     "exact": 1.0,
+     "scale_ok": true,
+     "n": 4096,
+     "bad_tokens": 4096,
+     "rows_exact": 1.0
+    },
+    "L0.o": {
+     "exact": 1.0,
+     "scale_ok": true,
+     "n": 4096,
+     "bad_tokens": 4096,
+     "rows_exact": 1.0
+    },
+    "L0.w1": {
+     "exact": 1.0,
+     "scale_ok": true,
+     "n": 16384,
+     "bad_tokens": 16384,
+     "rows_exact": 1.0
+    },
+    "L0.w2": {
+     "exact": 1.0,
+     "scale_ok": true,
+     "n": 16384,
+     "bad_tokens": 16384,
+     "rows_exact": 1.0
+    },
+    "L1.q": {
+     "exact": 1.0,
+     "scale_ok": true,
+     "n": 4096,
+     "bad_tokens": 4096,
+     "rows_exact": 1.0
+    },
+    "L1.k": {
+     "exact": 1.0,
+     "scale_ok": true,
+     "n": 4096,
+     "bad_tokens": 4096,
+     "rows_exact": 1.0
+    },
+    "L1.v": {
+     "exact": 1.0,
+     "scale_ok": true,
+     "n": 4096,
+     "bad_tokens": 4096,
+     "rows_exact": 1.0
+    },
+    "L1.o": {
+     "exact": 1.0,
+     "scale_ok": true,
+     "n": 4096,
+     "bad_tokens": 4096,
+     "rows_exact": 1.0
+    },
+    "L1.w1": {
+     "exact": 1.0,
+     "scale_ok": true,
+     "n": 16384,
+     "bad_tokens": 16384,
+     "rows_exact": 1.0
+    },
+    "L1.w2": {
+     "exact": 1.0,
+     "scale_ok": true,
+     "n": 16384,
+     "bad_tokens": 16384,
+     "rows_exact": 1.0
+    }
+   },
+   "seconds": 34.74848532676697
+  }
+ ]
+}

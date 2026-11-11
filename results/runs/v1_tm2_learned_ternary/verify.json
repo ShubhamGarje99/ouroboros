@@ -1,0 +1,25 @@
+{
+ "params": 152000,
+ "rows": 2375,
+ "d": 64,
+ "n_layer": 2,
+ "scales": [
+  0.10367634147405624
+ ],
+ "generations": [
+  {
+   "generation": 1,
+   "exact_weights": 0.7772368421052631,
+   "n_exact": 118140,
+   "n_weights": 152000,
+   "rows_exact": 0.0,
+   "scale_ok": true,
+   "bit_identical": false,
+   "child_lm_val": 4.289387226104736,
+   "bad_tokens": 0,
+   "min_rel_margin_value": -0.42292335629463196,
+   "rel_margin_scale": 0.6830360293388367,
+   "seconds": 0.9798679351806641
+  }
+ ]
+}

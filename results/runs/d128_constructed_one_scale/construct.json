@@ -1,0 +1,34 @@
+{
+ "d": 128,
+ "n_layer": 4,
+ "n_head": 8,
+ "block": 256,
+ "scales": [
+  {
+   "scale": 0.97823566198349,
+   "n_exact": 1115008,
+   "n_weights": 1115008,
+   "rows_exact": 1.0,
+   "scale_ok": true,
+   "min_rel_margin_value": 0.13401301205158234,
+   "rel_margin_scale": 1.0,
+   "bad_tokens": 1114549,
+   "seconds": 23.89556622505188
+  },
+  {
+   "scale": 1.5024340152740479,
+   "n_exact": 1115008,
+   "n_weights": 1115008,
+   "rows_exact": 1.0,
+   "scale_ok": true,
+   "min_rel_margin_value": 0.1339908093214035,
+   "rel_margin_scale": 1.0,
+   "bad_tokens": 1114501,
+   "seconds": 23.70059084892273
+  }
+ ],
+ "rows": 8711,
+ "params": 1115008,
+ "circuit_units": 391,
+ "free_units_layer0": 121
+}
