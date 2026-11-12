@@ -17,7 +17,9 @@ Controls show the weight scale the circuit needs, not the circuit, was the cause
 Giving the circuit and the rest of the network separate printed scales brings a
 156k-weight model to 2.08 nats/char (the same model without self-printing: 1.86),
 and a 1.1M-weight model to 1.573 (plain: 1.525, means of three seeds) on Shakespeare
-and 0.97 (plain: 0.89) on TinyStories. <!-- V6-ABSTRACT --> Every self-printing model
+and 0.97 (plain: 0.89) on TinyStories. The recipe does not carry over to a 3.7M-weight
+model: it is still exact, but training stalls for half the run and ends at 1.04
+against 0.66 without self-printing. Every self-printing model
 reported here reproduces itself exactly for three generations. To our knowledge this
 is the first language model that reproduces its own parameters exactly; the only
 earlier neural-network quine (Chang & Lipson, 2018) approximated its weights by
@@ -203,7 +205,8 @@ One seed.
 The self-printer averages 1.573 (range 1.556 to 1.586) and the plain model 1.525
 (1.520 to 1.530), so exactness costs 0.048 nats per character, against 0.22 at the
 small size. This fits the reading of Section 4.2: the circuit takes one layer's
-attention whatever the depth. Two other settings were also exact and did worse:
+attention whatever the depth. Section 4.5 shows that the trend does not continue to
+6 layers × 192. Two other settings were also exact and did worse:
 learning rate 1e-3 (1.69) and a free-row scale of 0.23 (1.86), one seed each.
 Printing all 1.1M weights takes about 25 seconds on a laptop CPU.
 
@@ -219,10 +222,40 @@ characters. Same model and recipe, one seed.
 | plain LM | 1,116,928 | – | – | 0.89 |
 
 The gap is 0.08 nats. The circuit model's loss is still falling at 10,000 steps while
-the plain model's has nearly levelled off, so the gap after longer training is not
-measured by these runs.
+the plain model's has nearly levelled off; Section 4.5 trains for twice as long.
 
-<!-- V6 -->
+### 4.5 Longer training and a 3.7M-weight model
+
+Same data, 20,000 steps, one seed each. The larger model has 6 layers, d = 192 and 8
+heads: 19,095 table rows and 3,666,240 weights, of which the circuit uses 583 of the
+768 hidden units in layer 0. Before training, the installed circuit at this size
+prints all 3,666,240 weights exactly (Section 4.1).
+
+| model | weights | exact | bit-identical | LM loss |
+|---|---|---|---|---|
+| 4 × 128 circuit, lr 3e-3 | 1,125,248 | 1,125,248 / 1,125,248 | yes | 0.95 |
+| 4 × 128 plain LM, lr 3e-3 | 1,116,928 | – | – | 0.85 |
+| 6 × 192 circuit, lr 1e-3 | 3,666,240 | 3,666,240 / 3,666,240 | yes | 1.04 |
+| 6 × 192 circuit, lr 2e-3 | 3,666,240 | 3,666,240 / 3,666,240 | yes | 1.09 |
+| 6 × 192 circuit, lr 3e-3 | 3,666,240 | 3,666,240 / 3,666,240 | yes | 2.14 |
+| 6 × 192 plain LM, lr 3e-3 | 3,653,760 | – | – | 0.66 |
+
+At 4 × 128 the longer run widens the gap slightly, from 0.08 to 0.10. At 6 × 192 the
+circuit stays exact in every run, as it must, since its entries are frozen; what
+fails is the language model. At the learning rate used for the smaller models
+(3e-3) the validation loss jumps to 4.63 at step 5,000 and never falls below 2.1.
+At 1e-3 and 2e-3 it stays above 2 until step 11,500 and 12,500 respectively, then
+falls quickly, ending at 1.04 and 1.09 (`figures/training_d192.png`). The plain model of the same size has no such
+stall (0.66). In both runs that recover, the fraction of weights that are exactly
+zero rises by 5 to 6 points around the drop (45.4 % at step 500, 50.5 % at 10,000,
+56.3 % at 12,500 for lr 1e-3); we did not test whether this is a cause or a side
+effect.
+
+So the trend of Section 4.3 does not continue: the cost of exactness at 3.7M weights
+(0.38 nats with the best learning rate) is larger than at 1.1M. We read this as an
+optimisation problem specific to this recipe, perhaps from the two very different
+weight scales in a deeper network, rather than a limit on what can be printed, since
+the untrained circuit is exact at this size; but these runs do not show which.
 
 ### 4.6 Training without the hand-built circuit
 
@@ -266,8 +299,9 @@ copies, and random mutation hits it in proportion to its size. A demo, not a res
 - **What is not printed.** Each weight is printed by its own prompt, not as one
   unbroken sequence. The architecture, the tokenizer and the decoder are not
   printed, just as a program quine does not print its interpreter.
-- **Scale of the evidence.** The largest trained model has about 1.1M weights
-  <!-- V6-LIMIT -->and the corpora are small character-level ones. The main Shakespeare
+- **Scale of the evidence.** The largest trained model has 3.7M weights, and at that
+  size our recipe trains poorly with the circuit (Section 4.5); the corpora are small
+  character-level ones. The main Shakespeare
   comparison has three seeds; every other number has one.
 
 ## 6. Related work

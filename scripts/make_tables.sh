@@ -35,6 +35,8 @@ echo "## TinyStories, 20,000 steps: 4 layers x 128 and 6 layers x 192"
 echo
 $P --data data.noindex/tinystories.txt "4x128 circuit, lr 3e-3=runs.noindex/v6_ts_d128_c2_20k" \
    "4x128 plain LM, lr 3e-3=runs.noindex/v6_ts_d128_plain_20k" \
+   "6x192 circuit, lr 1e-3=runs.noindex/v7_ts_d192_c2_lr1e-3" \
+   "6x192 circuit, lr 2e-3=runs.noindex/v7_ts_d192_c2_lr2e-3" \
    "6x192 circuit, lr 3e-3=runs.noindex/v6_ts_d192_c2_lr3e-3" \
    "6x192 plain LM, lr 3e-3=runs.noindex/v6_ts_d192_plain"
 } > results/tables.md

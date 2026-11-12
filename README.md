@@ -150,7 +150,7 @@ Kaggle T4. Each checkpoint was downloaded and verified again on a laptop CPU.
 The self-printer averages 1.573 (1.556 to 1.586) and the plain model 1.525 (1.520 to
 1.530). Exactness costs 0.048 nats/char here, against 0.22 at the small size. The
 circuit takes one layer's attention whatever the depth, so its share shrinks as the
-model grows. Two other settings were also exact and did worse: learning rate 1e-3
+model grows; but see the 6 × 192 runs below, where the cost went up instead. Two other settings were also exact and did worse: learning rate 1e-3
 (1.69) and free-row scale 0.23 (1.86), one seed each (`figures/training_d128.png`).
 
 ### TinyStories
@@ -166,10 +166,34 @@ printable ASCII (80 characters, `ouroboros/prep_tinystories.py`), split 90/10 in
 
 The gap is wider here (0.08). The circuit model's loss is still falling at 10,000
 steps while the plain model's has nearly levelled off
-(`figures/training_tinystories.png`), so the gap after longer training is not known
-from these runs.
+(`figures/training_tinystories.png`).
 
-<!-- V6 -->
+### Longer training and a 3.7M-weight model
+
+Same TinyStories data, 20,000 steps instead of 10,000, one seed each, on a Kaggle T4.
+The 6 layers × 192 model is the same design with 8 heads.
+
+| model | weights | prints itself exactly | child bit-identical | LM val loss |
+|---|---|---|---|---|
+| 4 × 128 circuit, lr 3e-3 | 1,125,248 | 1,125,248 / 1,125,248 | yes (3 generations) | 0.95 |
+| 4 × 128 plain LM, lr 3e-3 | 1,116,928 | – | – | 0.85 |
+| 6 × 192 circuit, lr 1e-3 | 3,666,240 | 3,666,240 / 3,666,240 | yes (3 generations) | 1.04 |
+| 6 × 192 circuit, lr 2e-3 | 3,666,240 | 3,666,240 / 3,666,240 | yes (3 generations) | 1.09 |
+| 6 × 192 circuit, lr 3e-3 | 3,666,240 | 3,666,240 / 3,666,240 | yes (3 generations) | 2.14 |
+| 6 × 192 plain LM, lr 3e-3 | 3,653,760 | – | – | 0.66 |
+
+Twice the training does not close the gap at 4 × 128: it grows from 0.08 to 0.10.
+
+At 6 × 192 every self-printing run is still exact, but training goes badly. At
+learning rate 3e-3 the loss jumps to 4.63 at step 5,000 and never gets below 2.1.
+At 1e-3 and 2e-3 the loss stays above 2 until step 11,500 and 12,500, then drops
+quickly to 1.04 and 1.09 (`figures/training_d192.png`). The best 3.7M-weight
+self-printer is worse than the 1.1M-weight one (0.95) and far behind the plain model
+of its own size (0.66). So the cost of exactness does not shrink with size under
+this recipe; at this size the problem is getting training started, and the recipe
+used for the smaller models does not transfer. One thing we noticed but did not
+test: in the two runs that recover, the share of weights that are exactly zero rises
+by 5 to 6 points around the time the loss drops.
 
 ### Training without the hand-built circuit
 
@@ -193,9 +217,10 @@ of the hand-built circuit that took the most care.
   logits, is 0.134 for every model here.
 - **Printing is one weight per prompt**, not one unbroken sequence, and the
   architecture and tokenizer (the "interpreter") are not printed.
-- **Small models and corpora.** The largest model has about 1.1M weights and was
-  trained on 1.1 MB of Shakespeare or 46 MB of TinyStories. The main Shakespeare
-  comparison has three seeds; everything else has one.
+- **Small models and corpora.** The largest model has 3.7M weights, and with the
+  circuit it trains badly: it ends worse (1.04) than the 1.1M-weight self-printer
+  (0.95). The corpora are 1.1 MB of Shakespeare and 46 MB of TinyStories. The main
+  Shakespeare comparison has three seeds; everything else has one.
 
 ## Reproducing the GPU runs
 
@@ -206,7 +231,10 @@ kaggle kernels push -p kaggle/kernels/ouroboros-v2 --accelerator NvidiaTeslaT4
 kaggle kernels output <your-user>/ouroboros-v2 -p runs.noindex/kaggle
 ```
 
-Change the `id` fields in `kaggle/dataset-metadata.json` and
+`run.py` holds the last batch of runs (the 6 × 192 learning-rate runs); the earlier
+batches are in the git history of that file, and each run's exact arguments are in
+the `args` of its `runs.noindex/<name>/ckpt.pt`. Change the `id` fields in
+`kaggle/dataset-metadata.json` and
 `kaggle/kernels/ouroboros-v2/kernel-metadata.json` to your own Kaggle user first. The
 TinyStories corpus is built with:
 

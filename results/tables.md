@@ -41,5 +41,7 @@ difference of means (circuit minus plain LM): 0.048
 |---|---|---|---|---|---|---|
 | 4x128 circuit, lr 3e-3 | 1,125,248 | 4 × 128 | 0.978 / 0.152 | 1,125,248 / 1,125,248 | yes (3 generations) | 0.95 |
 | 4x128 plain LM, lr 3e-3 | 1,116,928 | 4 × 128 | 0.152 | – (no self-print training) | – | 0.85 |
+| 6x192 circuit, lr 1e-3 | 3,666,240 | 6 × 192 | 0.978 / 0.152 | 3,666,240 / 3,666,240 | yes (3 generations) | 1.04 |
+| 6x192 circuit, lr 2e-3 | 3,666,240 | 6 × 192 | 0.978 / 0.152 | 3,666,240 / 3,666,240 | yes (3 generations) | 1.09 |
 | 6x192 circuit, lr 3e-3 | 3,666,240 | 6 × 192 | 0.978 / 0.152 | 3,666,240 / 3,666,240 | yes (3 generations) | 2.14 |
 | 6x192 plain LM, lr 3e-3 | 3,653,760 | 6 × 192 | 0.152 | – (no self-print training) | – | 0.66 |

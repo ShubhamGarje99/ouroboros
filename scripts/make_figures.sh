@@ -14,8 +14,9 @@ $P --suffix _d128 --logs "circuit, scales 0.98 / 0.15, lr 3e-3=$R/d128_circuit_s
           "plain, no circuit, scale 0.15=$R/d128_plain_seed0/log.json"
 $P --suffix _tinystories --logs "circuit, scales 0.98 / 0.15=$R/ts_d128_circuit/log.json" \
           "plain, no circuit, scale 0.15=$R/ts_d128_plain/log.json"
-if [ -f $R/ts_d192_circuit/log.json ]; then
-  $P --suffix _d192 --logs "6x192 circuit=$R/ts_d192_circuit/log.json" "6x192 plain=$R/ts_d192_plain/log.json" \
+if [ -f $R/ts_d192_circuit_lr1e-3/log.json ]; then
+  $P --suffix _d192 --legend_loc "upper right" --logs "6x192 circuit, lr 1e-3=$R/ts_d192_circuit_lr1e-3/log.json" \
+          "6x192 circuit, lr 3e-3=$R/ts_d192_circuit_lr3e-3/log.json" "6x192 plain=$R/ts_d192_plain/log.json" \
           "4x128 circuit, 20k steps=$R/ts_d128_circuit_20k/log.json" "4x128 plain, 20k steps=$R/ts_d128_plain_20k/log.json"
 fi
 ls -la figures
