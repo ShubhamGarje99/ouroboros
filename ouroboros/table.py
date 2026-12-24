@@ -22,11 +22,14 @@ def main():
     p.add_argument("--eval_n", type=int, default=64)
     p.add_argument("--threads", type=int, default=3)
     p.add_argument("--decimals", type=int, default=2)
+    p.add_argument("--bad", action="store_true", help="add a column: share of prompts whose most likely token over "
+                   "the whole vocabulary is not a value token (bad_tokens in verify.json)")
     a = p.parse_args()
     torch.set_num_threads(a.threads)
     _, val_text, _ = load_text(a.data)
-    print("| model | weights | layers × d | scales | self-print exact | child bit-identical | LM val loss |")
-    print("|---|---|---|---|---|---|---|")
+    print("| model | weights | layers × d | scales | self-print exact | child bit-identical | LM val loss |"
+          + (" top token is not a value token |" if a.bad else ""))
+    print("|---|---|---|---|---|---|---|" + ("---|" if a.bad else ""))
     groups: dict[str, list[float]] = {}
     for spec in a.runs:
         label, run = spec.split("=", 1)
@@ -34,16 +37,20 @@ def main():
         loss = eval_lm(model, model.encode_corpus(val_text), ck["args"]["seq"], 32, a.eval_n)
         scales = " / ".join(f"{float(s):.3g}" for s in model.scale_values())
         vp = os.path.join(run, "verify.json")
+        bad = "–"
         if os.path.exists(vp):
             gens = json.load(open(vp))["generations"]
             n = gens[0].get("n_exact", round(gens[0]["exact_weights"] * model.n_params()))
             exact = f"{n:,} / {model.n_params():,}"
+            if "bad_tokens" in gens[0]:
+                bad = f"{100 * gens[0]['bad_tokens'] / gens[0]['n_weights']:.1f} %"
             ident = f"yes ({len(gens)} generation{'s' if len(gens) > 1 else ''})" if all(g["bit_identical"] for g in gens) else "no"
         elif not ck["args"].get("init_circuit"):
             exact, ident = "– (no self-print training)" if ck["args"].get("lam", 1.0) == 0 else "not verified", "–"
         else:
             exact, ident = "not verified", "–"
-        print(f"| {label} | {model.n_params():,} | {model.cfg.n_layer} × {model.cfg.d} | {scales} | {exact} | {ident} | {loss:.{a.decimals}f} |")
+        print(f"| {label} | {model.n_params():,} | {model.cfg.n_layer} × {model.cfg.d} | {scales} | {exact} | {ident} | {loss:.{a.decimals}f} |"
+              + (f" {bad} |" if a.bad else ""))
         groups.setdefault(label.split(", seed")[0], []).append(loss)
     for name, v in groups.items():
         if len(v) > 1:

@@ -32,13 +32,20 @@ print("torch", torch.__version__, "cuda", torch.cuda.is_available(), torch.cuda.
 
 import json  # noqa: E402
 
-COMMON = ["--block", "256", "--seq", "256", "--batch", "64", "--qbatch", "1024", "--warmup", "300",
-          "--eval_every", "500", "--eval_n", "16", "--threads", "2", "--lr", "3e-3", "--data", "data.noindex/tinystories.txt"]
+COMMON = ["--block", "256", "--seq", "256", "--batch", "64", "--qbatch", "1024", "--warmup", "300", "--steps", "20000",
+          "--eval_every", "500", "--eval_n", "16", "--threads", "2", "--lr", "3e-3", "--stream_stats",
+          "--data", "data.noindex/tinystories.txt"]
 D128 = ["--d", "128", "--n_layer", "4", "--n_head", "8"]
 D192 = ["--d", "192", "--n_layer", "6", "--n_head", "8"]
-CIRCUIT = ["--init_circuit", "--protect", "0.0", "--n_scale", "2", "--scale", "1.0", "--free_scale", "0.15"]
-PLAIN = ["--strict_causal", "--scale", "0.15", "--lam", "0.0"]
-BUDGET_MIN = 190  # wall-clock budget per 6x192 training run (the kernel limit is 12 h)
+FS = "0.10"  # free-row scale for 6 x 192; 0.15 was tuned at d = 64 and 128 (see PAPER Section 4.6)
+
+
+def circuit(free_scale, lam):
+    return ["--init_circuit", "--protect", "0.0", "--n_scale", "2", "--scale", "1.0", "--free_scale", free_scale, "--lam", lam]
+
+
+def plain(scale):
+    return ["--strict_causal", "--scale", scale, "--lam", "0.0"]
 
 
 def train(name, args):
@@ -52,9 +59,12 @@ def train(name, args):
     print(f"===== {name} done in {time.time() - t0:.0f}s", flush=True)
 
 
-# v7: the 6x192 circuit run at lr 3e-3 (v6) was unstable (val loss spiked to 4.6 at step 5000, ended at 2.14
-# against 0.66 for the plain model).  Re-run it at two lower learning rates; same steps as v6 (20k, 3.3 steps/s).
-for lr in ("1e-3", "2e-3"):
-    args = COMMON + D192 + CIRCUIT + ["--steps", "20000"]
-    args[args.index("--lr") + 1] = lr
-    train(f"ts_d192_c2_lr{lr}", args)
+# v8.  v6/v7: the 6 x 192 circuit model stalls (2.14 at lr 3e-3; 1.04 at lr 1e-3; plain 0.66).  Local 6 x 64 runs
+# reproduce the stall by raising the free-row scale, and show the self-print loss is not needed for exactness and
+# costs loss at high gain.  Test both fixes at 6 x 192, at the learning rate the plain model uses, most important first.
+train("ts_d192_c2_fs_lam0", COMMON + D192 + circuit(FS, "0.0"))       # both fixes
+train("ts_d192_plain_fs", COMMON + D192 + plain(FS))                  # the baseline at the new scale
+train("ts_d192_c2_fs_lam1", COMMON + D192 + circuit(FS, "1.0"))       # lower scale only
+train("ts_d192_c2_fs015_lam0", COMMON + D192 + circuit("0.15", "0.0"))  # no self-print loss only
+train("ts_d128_c2_lam0_20k", COMMON + D128 + circuit("0.15", "0.0"))  # does the loss cost anything at 1.1M weights?
+train("ts_d192_c2_fs0086_lam0", COMMON + D192 + circuit("0.086", "0.0"))  # one grid step lower, in case 0.10 is still too high

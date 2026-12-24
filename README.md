@@ -26,7 +26,8 @@ write-up.
 ```bash
 git clone https://github.com/ShubhamGarje99/ouroboros && cd ouroboros
 uv venv .venv --python 3.12
-uv pip install --python .venv/bin/python torch --index-url https://download.pytorch.org/whl/cpu numpy matplotlib
+uv pip install --python .venv/bin/python torch --index-url https://download.pytorch.org/whl/cpu
+uv pip install --python .venv/bin/python numpy matplotlib
 mkdir -p data.noindex
 curl -sL -o data.noindex/shakespeare.txt https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt
 ```

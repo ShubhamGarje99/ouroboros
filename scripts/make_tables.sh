@@ -39,5 +39,21 @@ $P --data data.noindex/tinystories.txt "4x128 circuit, lr 3e-3=runs.noindex/v6_t
    "6x192 circuit, lr 2e-3=runs.noindex/v7_ts_d192_c2_lr2e-3" \
    "6x192 circuit, lr 3e-3=runs.noindex/v6_ts_d192_c2_lr3e-3" \
    "6x192 plain LM, lr 3e-3=runs.noindex/v6_ts_d192_plain"
+echo
+echo "## Why 6 x 192 stalls: 6 layers x 64 on tiny-shakespeare, 2,500 steps, free-row scale and self-print loss varied"
+echo
+$P --bad "plain LM, scale 0.15=runs.noindex/v8_6x64_plain_s015" \
+   "plain LM, scale 0.27=runs.noindex/v8_6x64_plain_s026" \
+   "circuit, free scale 0.15, self-print loss on=runs.noindex/v8_6x64_c2_fs015_lam1" \
+   "circuit, free scale 0.15, self-print loss off=runs.noindex/v8_6x64_c2_fs015_lam0" \
+   "circuit, free scale 0.27, self-print loss on=runs.noindex/v8_6x64_c2_fs026_lam1" \
+   "circuit, free scale 0.27, self-print loss off=runs.noindex/v8_6x64_c2_fs026_lam0" \
+   "circuit, free scale 0.10, self-print loss off=runs.noindex/v8_6x64_c2_fs010_lam0" \
+   "circuit, free scale 0.075, self-print loss off=runs.noindex/v8_6x64_c2_fs0075_lam0"
+echo
+echo "## 2 layers x 64 without the self-print loss"
+echo
+$P --bad "circuit, two scales, self-print loss on=runs.noindex/v2_d64_2s_long" \
+   "circuit, two scales, self-print loss off=runs.noindex/v8_d64_c2_lam0"
 } > results/tables.md
 cat results/tables.md

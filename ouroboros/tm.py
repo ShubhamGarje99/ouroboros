@@ -183,14 +183,20 @@ class TableGPT(nn.Module):
         return self.R * self.cfg.d
 
     # --- forward -----------------------------------------------------------------------
-    def forward(self, idx: torch.Tensor, head: slice | None = None, last: bool = False) -> torch.Tensor:
-        """Logits over all R tokens (or the row slice `head`); with `last`, only for the final position."""
+    def forward(self, idx: torch.Tensor, head: slice | None = None, last: bool = False,
+                trace: list | None = None) -> torch.Tensor:
+        """Logits over all R tokens (or the row slice `head`); with `last`, only for the final position.
+        If `trace` is a list, one dict is appended to it for the embedding ({"x"}) and one per layer
+        ({"q", "k": attention queries and keys; "a": attention output; "gate": a @ G; "mlp": the MLP
+        output; "x": the residual stream after the layer})."""
         B, Tn = idx.shape
         assert Tn <= self.cfg.block_size
         E = self.effective()
         d, H = self.cfg.d, self.cfg.n_head
         x = E[idx] + E[self.POS0: self.POS0 + Tn]
         ni = 0
+        if trace is not None:
+            trace.append({"x": x})
         for l in range(self.cfg.n_layer):
             sl = lambda n: E[self.slices[f"L{l}.{n}"][0]: self.slices[f"L{l}.{n}"][0] + self.slices[f"L{l}.{n}"][1]]
             h = self.norms[ni](x); ni += 1
@@ -206,8 +212,11 @@ class TableGPT(nn.Module):
             a = a @ sl("o").T  # attention contribution
             # parallel block: the MLP reads the pre-attention residual, gated by the attention contribution.
             # With W1 = I, G = I this computes coordinate c of a copied row exactly, which is what printing needs.
-            hid = F.gelu(h @ sl("w1").T) * (1.0 + a @ sl("g").T)
-            x = x + a + hid @ sl("w2T")  # w2 = w2T^T, so hid @ w2^T = hid @ w2T
+            gate = a @ sl("g").T
+            mlp = (F.gelu(h @ sl("w1").T) * (1.0 + gate)) @ sl("w2T")  # w2 = w2T^T, so hid @ w2^T = hid @ w2T
+            x = x + a + mlp
+            if trace is not None:
+                trace.append({"q": q, "k": k, "a": a, "gate": gate, "mlp": mlp, "x": x})
         x = self.norms[ni](x)
         if last:
             x = x[:, -1]

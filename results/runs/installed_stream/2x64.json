@@ -1,0 +1,38 @@
+{
+ "model": "installed circuit, 2 x 64, free scale 0.152",
+ "weights": 165312,
+ "rows": [
+  {
+   "after": "embedding",
+   "A_mean": 0.0,
+   "A_std": 0.0,
+   "free_rms": 0.10312926769256592,
+   "reserved_share": 0.07365477830171585,
+   "free_rms_after_norm": 1.01980459690094
+  },
+  {
+   "after": "layer 0",
+   "A_mean": -3.9569766521453857,
+   "A_std": 1.5734055042266846,
+   "free_rms": 0.38697367906570435,
+   "reserved_share": 0.6898270845413208,
+   "free_rms_after_norm": 0.5901384353637695,
+   "attn_rms": 0.33181196451187134,
+   "gate_rms": 0.29237958788871765,
+   "mlp_rms": 0.5924364924430847,
+   "attn_entropy": 1.0
+  },
+  {
+   "after": "layer 1",
+   "A_mean": -3.9569766521453857,
+   "A_std": 1.5734055042266846,
+   "free_rms": 0.46933481097221375,
+   "reserved_share": 0.5956625938415527,
+   "free_rms_after_norm": 0.6737892031669617,
+   "attn_rms": 0.17539843916893005,
+   "gate_rms": 0.11107544600963593,
+   "mlp_rms": 0.24612648785114288,
+   "attn_entropy": 0.9984907507896423
+  }
+ ]
+}

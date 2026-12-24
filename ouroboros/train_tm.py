@@ -119,6 +119,7 @@ def main():
     p.add_argument("--strict_causal", action="store_true", help="no self-attention (needed by the constructed circuit)")
     p.add_argument("--scale", type=float, default=0.0, help="pin and freeze the global scale at this value (0 = BitNet rule; with --init_circuit 0 = 1.0)")
     p.add_argument("--n_scale", type=int, default=1, help="2 = separate scales for the circuit rows and the free rows")
+    p.add_argument("--stream_stats", action="store_true", help="log per-layer residual-stream statistics at every eval (see stream_stats.py)")
     p.add_argument("--free_scale", type=float, default=0.0, help="with --n_scale 2: pin the free rows' scale (0 = BitNet rule on the free rows)")
     args = p.parse_args()
 
@@ -203,8 +204,11 @@ def main():
             codes = model.codes()
             rec = {"step": step, "lm_train": lm_loss.item(), "lm_val": eval_lm(model, val_ids, args.seq, args.batch, args.eval_n),
                    **eval_quine(model, gen=gen), "frac_zero": float((codes == 0).float().mean()),
-                   "scale_idx": model.scale_idx.tolist(), "scales": [round(float(v), 4) for v in model.scale_values()],
+                   "q_loss": q_loss.item(), "scale_idx": model.scale_idx.tolist(), "scales": [round(float(v), 4) for v in model.scale_values()],
                    "t": time.time() - t0}
+            if args.stream_stats:
+                from .stream_stats import stream_stats
+                rec["stream"] = stream_stats(model, val_ids, args.seq, 8)
             log.append(rec)
             print("EVAL " + json.dumps(rec), flush=True)
             state = {k: v.detach().cpu() for k, v in model.state_dict().items()}

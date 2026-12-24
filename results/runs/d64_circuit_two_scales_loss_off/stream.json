@@ -1,0 +1,38 @@
+{
+ "model": "runs.noindex/v8_d64_c2_lam0/ckpt.pt",
+ "weights": 156160,
+ "rows": [
+  {
+   "after": "embedding",
+   "A_mean": 0.0,
+   "A_std": 0.0,
+   "free_rms": 0.2057664543390274,
+   "reserved_share": 0.01900886930525303,
+   "free_rms_after_norm": 1.0494927167892456
+  },
+  {
+   "after": "layer 0",
+   "A_mean": -7.220913410186768,
+   "A_std": 0.8627508878707886,
+   "free_rms": 3.032743215560913,
+   "reserved_share": 0.09966809302568436,
+   "free_rms_after_norm": 1.0054346323013306,
+   "attn_rms": 0.5967125296592712,
+   "gate_rms": 0.881753146648407,
+   "mlp_rms": 2.832703113555908,
+   "attn_entropy": 1.0
+  },
+  {
+   "after": "layer 1",
+   "A_mean": -7.220913410186768,
+   "A_std": 0.8627508878707886,
+   "free_rms": 8.393961906433105,
+   "reserved_share": 0.02141374908387661,
+   "free_rms_after_norm": 1.0482192039489746,
+   "attn_rms": 1.4786313772201538,
+   "gate_rms": 2.7426669597625732,
+   "mlp_rms": 7.211818218231201,
+   "attn_entropy": 0.24571415781974792
+  }
+ ]
+}
