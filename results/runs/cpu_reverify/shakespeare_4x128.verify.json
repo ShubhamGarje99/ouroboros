@@ -1,0 +1,62 @@
+{
+ "params": 1123328,
+ "rows": 8776,
+ "d": 128,
+ "n_layer": 4,
+ "scales": [
+  0.97823566198349,
+  0.1523766964673996
+ ],
+ "model_sha256": "5a834977fb3ae0ca5d340632b8ef5780a9b29516c097c0db59b83fc586b89c48",
+ "data": "shakespeare.txt",
+ "eval_n": 64,
+ "device": "cpu",
+ "parent_lm_val": 1.5770905036479235,
+ "generations": [
+  {
+   "generation": 1,
+   "exact_weights": 1.0,
+   "n_exact": 1123328,
+   "n_weights": 1123328,
+   "rows_exact": 1.0,
+   "scale_ok": true,
+   "bit_identical": true,
+   "child_lm_val": 1.5770905036479235,
+   "bad_tokens": 500566,
+   "unique_top": 0,
+   "min_rel_margin_value": 0.13401296734809875,
+   "rel_margin_scale": 1.0,
+   "seconds": 76.46790885925293
+  },
+  {
+   "generation": 2,
+   "exact_weights": 1.0,
+   "n_exact": 1123328,
+   "n_weights": 1123328,
+   "rows_exact": 1.0,
+   "scale_ok": true,
+   "bit_identical": true,
+   "child_lm_val": 1.5770905036479235,
+   "bad_tokens": 500566,
+   "unique_top": 0,
+   "min_rel_margin_value": 0.13401296734809875,
+   "rel_margin_scale": 1.0,
+   "seconds": 54.41929507255554
+  },
+  {
+   "generation": 3,
+   "exact_weights": 1.0,
+   "n_exact": 1123328,
+   "n_weights": 1123328,
+   "rows_exact": 1.0,
+   "scale_ok": true,
+   "bit_identical": true,
+   "child_lm_val": 1.5770905036479235,
+   "bad_tokens": 500566,
+   "unique_top": 0,
+   "min_rel_margin_value": 0.13401296734809875,
+   "rel_margin_scale": 1.0,
+   "seconds": 31.391356945037842
+  }
+ ]
+}

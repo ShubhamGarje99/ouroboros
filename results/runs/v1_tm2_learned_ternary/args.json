@@ -1,0 +1,20 @@
+{
+ "data": "data.noindex/shakespeare.txt",
+ "out": "runs.noindex/tm2",
+ "d": 64,
+ "n_layer": 2,
+ "n_head": 4,
+ "block": 128,
+ "seq": 128,
+ "steps": 8000,
+ "batch": 32,
+ "qbatch": 512,
+ "lr": 0.001,
+ "lam": 1.0,
+ "lam_start": 0,
+ "warmup": 200,
+ "eval_every": 500,
+ "seed": 0,
+ "threads": 4,
+ "resume": null
+}

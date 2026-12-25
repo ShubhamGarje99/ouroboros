@@ -1,0 +1,40 @@
+{
+ "d": 20,
+ "n_layer": 2,
+ "n_head": 4,
+ "block": 128,
+ "scales": [
+  {
+   "scales": [
+    0.97823566198349,
+    0.1523766964673996
+   ],
+   "n_exact": 19760,
+   "n_weights": 19760,
+   "rows_exact": 1.0,
+   "scale_ok": true,
+   "min_rel_margin_value": 0.023039808496832848,
+   "rel_margin_scale": 1.0,
+   "bad_tokens": 4614,
+   "seconds": 0.11896109580993652
+  },
+  {
+   "scales": [
+    1.5024340152740479,
+    0.1523766964673996
+   ],
+   "n_exact": 19760,
+   "n_weights": 19760,
+   "rows_exact": 1.0,
+   "scale_ok": true,
+   "min_rel_margin_value": 0.1338331401348114,
+   "rel_margin_scale": 1.0,
+   "bad_tokens": 4607,
+   "seconds": 0.09768414497375488
+  }
+ ],
+ "rows": 988,
+ "params": 19760,
+ "circuit_units": 67,
+ "free_units_layer0": 13
+}

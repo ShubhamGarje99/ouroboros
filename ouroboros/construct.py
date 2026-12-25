@@ -1,6 +1,8 @@
 """Build the hand-installed circuit for a given architecture, check it at several weight scales
 (every one of the R*d prompts, plus the scale prompt), report the smallest logit margin, and save
-the checkpoint for one scale so `train_tm --resume` / `verify_tm` can use it."""
+the checkpoint for one scale so `train_tm --resume <ckpt> --protect 0.0` / `verify_tm` can use it
+(a resumed run takes its architecture from the checkpoint).  `construct.json` is overwritten on
+every run, so list every scale you want in one `--scales`."""
 from __future__ import annotations
 
 import argparse
@@ -52,6 +54,11 @@ def main():
                "rows_exact": float((printed == true).all(1).float().mean()), "scale_ok": s_idx == model.scale_idx.tolist(),
                "min_rel_margin_value": margins["value"], "rel_margin_scale": margins["scale"], "bad_tokens": bad,
                "seconds": time.time() - t0}
+        if n_exact < printed.numel():  # which values were misprinted as which
+            wrong = printed != true
+            pairs, counts = torch.unique(torch.stack([true[wrong], printed[wrong]]), dim=1, return_counts=True)
+            rec["errors"] = {f"{int(t):+d} printed as {int(q):+d}": int(c) for (t, q), c in zip(pairs.T.tolist(), counts.tolist())}
+            print("  errors:", rec["errors"], flush=True)
         report["scales"].append(rec)
         print(f"scales {[round(v, 4) for v in rec['scales']]}: exact {n_exact:,}/{printed.numel():,} rows_exact {rec['rows_exact']:.4f} "
               f"scale_ok {rec['scale_ok']} min rel margin {margins['value']:.3f} (scale {margins['scale']:.3f}) "

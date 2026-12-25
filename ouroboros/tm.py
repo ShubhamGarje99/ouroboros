@@ -3,8 +3,9 @@
 All parameters live in ONE ternary table T of shape (R, d).  Every row of T is
 simultaneously (a) the embedding of token number r and (b) one row of some
 weight matrix: the first rows are the embeddings of text characters, value
-tokens and control tokens; then the position embeddings; then, for each layer,
-the rows of W_q, W_k, W_v, W_o, W_1 and W_2^T.  Because every weight row is a
+tokens, control tokens, scale tokens (64 per scale group) and coordinate tokens;
+then the position embeddings; then, for each layer, the rows of W_q, W_k, W_v,
+W_o, W_1, the gate G and W_2^T.  Because every weight row is a
 token, the prompt  <Q> <row r> <col c>  puts row r itself into the residual
 stream, and answering with T[r][c] is a copy operation the model can learn once
 and apply to any of its weights, instead of a memorisation problem that cannot
@@ -37,7 +38,7 @@ def scale_grid() -> torch.Tensor:
 
 def n_circuit_units(d: int) -> int:
     """Hidden units of layer 0 used by the hand-installed copy circuit (see circuit.py):
-    3 per printable coordinate + 19 detector/offset units."""
+    3 per coordinate other than J, J2, Y, Y2, plus 19 detector/offset units (which print those four)."""
     return 3 * (d - 4) + 19
 
 

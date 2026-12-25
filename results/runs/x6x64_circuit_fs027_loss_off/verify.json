@@ -7,6 +7,11 @@
   0.97823566198349,
   0.2700149118900299
  ],
+ "model_sha256": "1edf13a558f4cb08d4ef7d63c2dfb94d212740a7776eae941c262555b6a00770",
+ "data": "shakespeare.txt",
+ "eval_n": 64,
+ "device": "cpu",
+ "parent_lm_val": 2.147537026554346,
  "generations": [
   {
    "generation": 1,
@@ -16,11 +21,12 @@
    "rows_exact": 1.0,
    "scale_ok": true,
    "bit_identical": true,
-   "child_lm_val": 2.1511782109737396,
+   "child_lm_val": 2.147537026554346,
    "bad_tokens": 417386,
+   "unique_top": 0,
    "min_rel_margin_value": 0.133745014667511,
    "rel_margin_scale": 1.0,
-   "seconds": 14.829465866088867
+   "seconds": 6.250265836715698
   },
   {
    "generation": 2,
@@ -30,11 +36,12 @@
    "rows_exact": 1.0,
    "scale_ok": true,
    "bit_identical": true,
-   "child_lm_val": 2.1511782109737396,
+   "child_lm_val": 2.147537026554346,
    "bad_tokens": 417386,
+   "unique_top": 0,
    "min_rel_margin_value": 0.133745014667511,
    "rel_margin_scale": 1.0,
-   "seconds": 16.778624057769775
+   "seconds": 6.023382186889648
   },
   {
    "generation": 3,
@@ -44,11 +51,12 @@
    "rows_exact": 1.0,
    "scale_ok": true,
    "bit_identical": true,
-   "child_lm_val": 2.1511782109737396,
+   "child_lm_val": 2.147537026554346,
    "bad_tokens": 417386,
+   "unique_top": 0,
    "min_rel_margin_value": 0.133745014667511,
    "rel_margin_scale": 1.0,
-   "seconds": 17.364666223526
+   "seconds": 6.008115291595459
   }
  ]
 }

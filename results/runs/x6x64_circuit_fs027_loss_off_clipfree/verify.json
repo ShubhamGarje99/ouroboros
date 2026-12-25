@@ -1,0 +1,62 @@
+{
+ "params": 418304,
+ "rows": 6536,
+ "d": 64,
+ "n_layer": 6,
+ "scales": [
+  0.97823566198349,
+  0.2700149118900299
+ ],
+ "model_sha256": "323073b866fdf0f069ff88e94bc899ade3f7b6be13c3a08a014c6d18c7a81fca",
+ "data": "shakespeare.txt",
+ "eval_n": 64,
+ "device": "cpu",
+ "parent_lm_val": 2.1135115064680576,
+ "generations": [
+  {
+   "generation": 1,
+   "exact_weights": 1.0,
+   "n_exact": 418304,
+   "n_weights": 418304,
+   "rows_exact": 1.0,
+   "scale_ok": true,
+   "bit_identical": true,
+   "child_lm_val": 2.1135115064680576,
+   "bad_tokens": 417351,
+   "unique_top": 0,
+   "min_rel_margin_value": 0.13374508917331696,
+   "rel_margin_scale": 1.0,
+   "seconds": 27.781301975250244
+  },
+  {
+   "generation": 2,
+   "exact_weights": 1.0,
+   "n_exact": 418304,
+   "n_weights": 418304,
+   "rows_exact": 1.0,
+   "scale_ok": true,
+   "bit_identical": true,
+   "child_lm_val": 2.1135115064680576,
+   "bad_tokens": 417351,
+   "unique_top": 0,
+   "min_rel_margin_value": 0.13374508917331696,
+   "rel_margin_scale": 1.0,
+   "seconds": 20.279228925704956
+  },
+  {
+   "generation": 3,
+   "exact_weights": 1.0,
+   "n_exact": 418304,
+   "n_weights": 418304,
+   "rows_exact": 1.0,
+   "scale_ok": true,
+   "bit_identical": true,
+   "child_lm_val": 2.1135115064680576,
+   "bad_tokens": 417351,
+   "unique_top": 0,
+   "min_rel_margin_value": 0.13374508917331696,
+   "rel_margin_scale": 1.0,
+   "seconds": 18.068774938583374
+  }
+ ]
+}

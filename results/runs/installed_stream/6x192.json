@@ -1,6 +1,20 @@
 {
  "model": "installed circuit, 6 x 192, free scale 0.152",
  "weights": 3666240,
+ "n_head": 8,
+ "free_density": 0.5,
+ "install_seed": 0,
+ "data": "tinystories.txt",
+ "d": 192,
+ "n_layer": 6,
+ "block": 256,
+ "seq": 256,
+ "batch": 8,
+ "batch_seed": 0,
+ "scales": [
+  0.9782,
+  0.1524
+ ],
  "rows": [
   {
    "after": "embedding",

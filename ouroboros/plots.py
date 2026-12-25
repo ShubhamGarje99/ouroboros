@@ -19,7 +19,7 @@ def plot_training(log_paths: dict[str, str], out: str, legend_loc: str = "center
         ax[1].plot(steps, [100 * r["val_acc"] for r in log], label=label)
         ax[2].plot(steps, [100 * r["frac_zero"] for r in log], label=label)
     ax[0].set_title("language-model val loss (nats/char)")
-    ax[1].set_title("self-print accuracy, teacher-forced (%)")
+    ax[1].set_title("self-print accuracy on sampled weights (%)")
     ax[2].set_title("weights that are exactly zero (%)")
     for a in ax:
         a.set_xlabel("step"); a.grid(alpha=.3)

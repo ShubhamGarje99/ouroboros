@@ -37,7 +37,7 @@ COMMON = ["--block", "256", "--seq", "256", "--batch", "64", "--qbatch", "1024",
           "--data", "data.noindex/tinystories.txt"]
 D128 = ["--d", "128", "--n_layer", "4", "--n_head", "8"]
 D192 = ["--d", "192", "--n_layer", "6", "--n_head", "8"]
-FS = "0.10"  # free-row scale for 6 x 192; 0.15 was tuned at d = 64 and 128 (see PAPER Section 4.6)
+FS = "0.10"  # free-row scale to try at 6 x 192; 0.15 was the value used at d = 64 and 128 (see PAPER Section 4.6)
 
 
 def circuit(free_scale, lam):
@@ -60,8 +60,10 @@ def train(name, args):
 
 
 # v8.  v6/v7: the 6 x 192 circuit model stalls (2.14 at lr 3e-3; 1.04 at lr 1e-3; plain 0.66).  Local 6 x 64 runs
-# reproduce the stall by raising the free-row scale, and show the self-print loss is not needed for exactness and
-# costs loss at high gain.  Test both fixes at 6 x 192, at the learning rate the plain model uses, most important first.
+# show a slowdown, not the stall, when the free-row scale is raised from 0.15 to 0.27, and show that the self-print
+# loss is not needed for exactness (in one pair of runs at 0.27 the model was better without it).  Test a lower
+# free-row scale and training without the loss at 6 x 192, at the learning rate the plain model uses, most
+# important first.
 train("ts_d192_c2_fs_lam0", COMMON + D192 + circuit(FS, "0.0"))       # both fixes
 train("ts_d192_plain_fs", COMMON + D192 + plain(FS))                  # the baseline at the new scale
 train("ts_d192_c2_fs_lam1", COMMON + D192 + circuit(FS, "1.0"))       # lower scale only

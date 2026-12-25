@@ -1,0 +1,23 @@
+{
+ "size": "4x128",
+ "free_entries_overwritten": {
+  "plus": {
+   "free_entries": 825099,
+   "n_exact": 1123328,
+   "n_weights": 1123328,
+   "scale_ok": true,
+   "min_rel_margin_value": 0.134,
+   "bad_tokens": 55422,
+   "unique_top": 0
+  },
+  "random +-1": {
+   "free_entries": 825099,
+   "n_exact": 1123328,
+   "n_weights": 1123328,
+   "scale_ok": true,
+   "min_rel_margin_value": 0.134,
+   "bad_tokens": 1084106,
+   "unique_top": 0
+  }
+ }
+}
